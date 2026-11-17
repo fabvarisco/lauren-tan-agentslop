@@ -1,0 +1,59 @@
+task: verify_development_environment
+
+repository:
+  upstream: <UPSTREAM_URL, if this is a copy>
+  target: <https://github.com/OWNER/REPO>
+  confirm_url: true
+  stop_if_missing: true
+
+executor:
+  type: cursor_cloud_agent
+  stop_if_unavailable: true
+
+model:
+  preferred: <preferred model, e.g. the one chosen with /setup-pstack>
+  selection: explicit_if_supported_and_available
+  fallback: configured_default
+  evidence: launch_configuration
+  report_if_hidden: "not exposed"
+
+setup:
+  read:
+    - README.md
+    - <runtime version file, e.g. .node-version or pyproject.toml>
+    - <dependency manifest, e.g. package.json>
+  install: follow_repository_documentation
+
+application:
+  command: <documented dev command>
+  run_in_background: true
+  readiness:
+    - <port or log line that proves it is usable>
+
+checks:
+  - name: types
+    command: <type-check command, if any>
+  - name: tests
+    command: <smallest meaningful test command>
+
+boundaries:
+  edit_application_code: false
+  edit_tests: false
+  change_dependency_versions: false
+  fix_failures: false
+  commit: false
+  push: false
+  open_pr: false
+
+report:
+  - repository_url
+  - commit_sha
+  - cloud_agent_run_url
+  - model_selection_or_not_exposed
+  - commands_and_exit_codes
+  - service_readiness
+  - test_results_and_errors
+  - files_changed_during_setup
+
+cleanup:
+  stop_processes_started_by_this_task: true

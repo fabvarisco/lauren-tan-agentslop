@@ -1,0 +1,15 @@
+---
+description: What counts as verification evidence and how verdicts are reported
+alwaysApply: true
+---
+
+# Verification
+
+- Prove behavior on the real running app, not only on type checks or unit tests. Use the project's `verify-*` skill (Launch, Doctor, Drive, Evidence, Cleanup).
+- Run **Doctor** before driving: confirm the running instance belongs to this task. Never drive an instance this run did not start.
+- Evidence = commands, exit codes, logs and screenshots (or terminal transcripts), saved with the commit SHA they ran against. Cleanup removes processes and scratch state, never the evidence.
+- Cleanup stops only the processes this run created. Never kill by process name.
+- If a required check cannot run (missing dependency, permission, unavailable service), the verdict is `BLOCKED`. Record what is missing. Missing evidence is also `BLOCKED`.
+- Report CI results separately from local checks.
+- Keep failures that already existed on the base commit as a baseline so they are not mistaken for regressions.
+- Report the verified SHA, commands and results, confirmed failures, unverified items and evidence links.

@@ -1,0 +1,22 @@
+project:
+  source: https://github.com/cypress-io/cypress-realworld-app
+  target: my_connected_copy
+
+handoff:
+  required:
+    - issue_url
+    - current_owner
+    - acceptance_criteria
+    - branch_and_commit
+    - run_or_pr_links
+    - verification_results
+    - blockers
+
+review:
+  verdicts: [PASS, FAIL, BLOCKED]
+  invalidate_after_new_commit: true
+  missing_evidence: BLOCKED
+
+merge:
+  approval_required: true
+  approver: human

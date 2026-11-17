@@ -1,0 +1,45 @@
+# Task contract for the first run. Shape taken from the source article's
+# "add_failed_login_retry_coverage" task; fields are generic here.
+task: <short_task_name>
+
+repository:
+  source: <upstream URL, if this is a copy>
+  target: <OWNER/REPO that receives the changes>
+
+issue:
+  title: "<issue title>"
+  create_if_missing: true
+  confirm_repository_before_creation: true
+
+planning:
+  owner: Lead
+  inspect:
+    - <test or source files to read first>
+    - .cursor/skills/verify-<app>/SKILL.md
+  check_for_equivalent_coverage: true
+  record_base_commit: true
+
+implementation:
+  owner: Builder
+  executor: Cursor_cloud_agent
+  branch: <type/short-name>
+  reuse_existing_seed_and_selector_helpers: true
+
+scenario:
+  - <step 1>
+  - <step 2>
+
+boundaries:
+  application_changes: require_human_approval
+  weaken_assertions: false
+  arbitrary_sleep_calls: false
+  merge: false
+
+handoff:
+  reviewer: Reviewer
+  require:
+    - issue_url
+    - draft_PR_url
+    - base_and_head_commit_SHA
+    - test_commands_and_results
+    - evidence_links

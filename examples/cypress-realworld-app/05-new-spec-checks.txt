@@ -1,0 +1,15 @@
+# Validate TypeScript
+yarn types
+
+# Run the new retry scenario
+yarn cypress:run \
+  --spec cypress/tests/ui/auth-retry.spec.ts
+
+# Check the existing authentication scenarios
+yarn cypress:run \
+  --spec cypress/tests/ui/auth.spec.ts
+
+# Inspect the patch
+git diff --check
+git status --short
+git rev-parse HEAD

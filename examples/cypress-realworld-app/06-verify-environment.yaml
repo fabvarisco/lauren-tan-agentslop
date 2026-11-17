@@ -1,0 +1,62 @@
+task: verify_development_environment
+
+repository:
+  upstream: https://github.com/cypress-io/cypress-realworld-app
+  target: my_connected_fork
+  confirm_url: true
+  stop_if_missing: true
+
+executor:
+  type: cursor_cloud_agent
+  stop_if_unavailable: true
+
+model:
+  preferred: Opus 5.5
+  selection: explicit_if_supported_and_available
+  fallback: configured_default
+  evidence: launch_configuration
+  report_if_hidden: "not exposed"
+
+setup:
+  read:
+    - README.md
+    - .node-version
+    - package.json
+  node: repository_required_version
+  package_manager: yarn_classic
+  install: follow_repository_documentation
+
+application:
+  command: yarn dev
+  run_in_background: true
+  readiness:
+    frontend_port: 3000
+    api_port: 3001
+
+checks:
+  - name: types
+    command: yarn types
+  - name: authentication
+    command: yarn cypress:run --spec cypress/tests/ui/auth.spec.ts
+
+boundaries:
+  edit_application_code: false
+  edit_tests: false
+  change_dependency_versions: false
+  fix_failures: false
+  commit: false
+  push: false
+  open_pr: false
+
+report:
+  - repository_url
+  - commit_sha
+  - cloud_agent_run_url
+  - model_selection_or_not_exposed
+  - commands_and_exit_codes
+  - service_readiness
+  - test_results_and_errors
+  - files_changed_during_setup
+
+cleanup:
+  stop_processes_started_by_this_task: true

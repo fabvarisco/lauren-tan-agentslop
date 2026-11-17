@@ -1,0 +1,13 @@
+---
+description: Node and Python conventions for this repo (no Docker, Ubuntu)
+globs: "**/*.{js,ts,tsx,mjs,cjs,json,py,toml}"
+alwaysApply: false
+---
+
+# Node and Python
+
+- Ubuntu is the work platform. Do not add Docker, docker-compose or devcontainer files.
+- Node: use the package manager implied by the lockfile (`package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`) and the version in `.node-version` or `.nvmrc` when present. Install with the frozen/CI variant when verifying.
+- Python: use the project's declared tooling (`uv`, `poetry`, or `venv` + `pip`). Do not install into the system interpreter.
+- Run the repo's documented scripts for lint, types and tests. Do not invent new commands when a script exists.
+- Keep the repo editor-agnostic. No editor-specific settings committed.

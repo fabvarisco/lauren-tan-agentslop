@@ -1,0 +1,19 @@
+---
+description: Issue-to-PR workflow, roles, handoff contract and merge authority for the agent team
+alwaysApply: true
+---
+
+# Team workflow
+
+Roles: Chief (tracks), Lead (plans), Builder (implements on one branch), Reviewer (independent verdict). Human merges.
+
+Flow for every task:
+
+1. Lead inspects the code and writes the plan: acceptance criteria, dependencies, checks per task, task owners. Stop and ask when requirements conflict or the scope needs a human decision.
+2. Builder works on one separate branch from a recorded base commit. It reuses the project's existing helpers and seed data and does not widen the scope.
+3. Builder opens a **draft** PR and hands off to Reviewer with: issue URL, draft PR URL, base and head SHA, test commands and exit codes, evidence links, unresolved issues.
+4. Reviewer checks out the exact PR head SHA and returns `PASS`, `FAIL` or `BLOCKED`.
+5. On `FAIL`, findings go back to Builder with command, error and reproduction steps. At most two correction rounds.
+6. Chief returns the issue link, PR link and Reviewer's verdict to the human. The human decides the merge.
+
+Never merge. Never push to the default branch. Any commit after a verdict invalidates it.

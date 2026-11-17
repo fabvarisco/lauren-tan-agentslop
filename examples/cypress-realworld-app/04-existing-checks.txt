@@ -1,0 +1,5 @@
+# Check TypeScript types
+yarn types
+
+# Run the authentication tests
+yarn cypress:run --spec cypress/tests/ui/auth.spec.ts

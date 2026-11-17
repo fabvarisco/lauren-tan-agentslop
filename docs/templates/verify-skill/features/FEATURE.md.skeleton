@@ -1,0 +1,18 @@
+# <Feature name>
+
+One paragraph describing the user-visible behavior.
+
+## Sub-features
+- `<id>`: one line per behavior.
+
+## How to get to it (user POV)
+- Every user entry point.
+
+## Driving it with <harness>
+Preconditions:
+- Required state.
+
+- **<Action>.** Exact command. Observable result.
+
+## Gotchas
+- Traps that waste or invalidate a run (missing seed data, API unavailable, error message never appears). Never weaken the journey to make it pass.

@@ -1,0 +1,50 @@
+task: add_failed_login_retry_coverage
+
+repository:
+  source: https://github.com/cypress-io/cypress-realworld-app
+  target: my_connected_copy
+
+issue:
+  title: "Test successful sign-in after a failed attempt"
+  create_if_missing: true
+  confirm_repository_before_creation: true
+
+planning:
+  owner: Lead
+  inspect:
+    - cypress/tests/ui/auth.spec.ts
+    - cypress/support/commands.ts
+    - .cursor/skills/verify-rwa/SKILL.md
+  check_for_equivalent_coverage: true
+  record_base_commit: true
+
+implementation:
+  owner: Builder
+  executor: Cursor_cloud_agent
+  branch: test/signin-retry
+  proposed_spec: cypress/tests/ui/auth-retry.spec.ts
+  reuse_existing_seed_and_selector_helpers: true
+
+scenario:
+  - submit_invalid_credentials
+  - assert_authentication_error
+  - clear_username_and_password_fields
+  - enter_valid_seeded_credentials
+  - submit_without_page_reload
+  - assert_authenticated_state
+  - assert_previous_error_is_absent
+
+boundaries:
+  application_changes: require_human_approval
+  weaken_assertions: false
+  arbitrary_sleep_calls: false
+  merge: false
+
+handoff:
+  reviewer: Reviewer
+  require:
+    - issue_url
+    - draft_PR_url
+    - base_and_head_commit_SHA
+    - test_commands_and_results
+    - evidence_links

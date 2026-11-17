@@ -1,0 +1,27 @@
+task: create_engineering_intake_routine
+
+schedule:
+  frequency: weekdays
+  time: "09:00"
+  timezone: account_settings
+
+repository:
+  target: my_connected_copy_of_cypress_realworld_app
+
+instruction: |
+  Find the oldest open issue labeled agent-ready.
+
+  Check for an existing owner, active coding run, or linked PR.
+  Skip issues already in progress.
+
+  Process at most one new issue per run.
+  Record ownership in the issue before dispatching to Lead.
+
+  Follow the team's planning, implementation, and review process.
+  Return the issue, run, and draft PR links in Engineering.
+
+  If verification fails, return the findings to Builder.
+  After two unsuccessful correction rounds, stop and report.
+
+  Never merge or expand scope without my approval.
+  If no issue qualifies, stop without launching a coding agent.

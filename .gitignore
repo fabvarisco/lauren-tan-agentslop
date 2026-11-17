@@ -1,0 +1,8 @@
+# local parallel worktrees (scripts/worktree-new.sh)
+.worktrees/
+# verification evidence is committed only when a human asks for it
+.evidence/
+node_modules/
+__pycache__/
+.venv/
+.DS_Store

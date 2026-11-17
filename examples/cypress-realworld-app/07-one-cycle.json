@@ -1,0 +1,36 @@
+{
+  "task": "complete_one_engineering_cycle",
+  "repository": {
+    "source": "https://github.com/cypress-io/cypress-realworld-app",
+    "target": "my_connected_copy"
+  },
+  "selection": {
+    "issue_label": "agent-ready",
+    "maximum_issues": 1,
+    "skip_work_in_progress": true
+  },
+  "workflow": [
+    "Lead defines scope and acceptance criteria",
+    "Builder manages implementation",
+    "Reviewer checks the submitted commit",
+    "Chief returns the result"
+  ],
+  "limits": {
+    "correction_rounds": 2,
+    "scope_expansion": "human_approval",
+    "merge": false
+  },
+  "report": {
+    "include": [
+      "issue_and_PR_links",
+      "cloud_agent_run_links",
+      "reviewed_commit_SHA",
+      "checks_and_evidence",
+      "correction_rounds",
+      "human_interventions",
+      "unresolved_blockers"
+    ],
+    "unknown_values": null
+  },
+  "finish": "reviewable_PR_or_documented_blocker"
+}

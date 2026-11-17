@@ -1,0 +1,29 @@
+---
+name: verify-<app>
+description: "<App name>, <surface: web UI / CLI / API>. Use to prove behavior of <app> by driving it the way a user does and capturing evidence."
+---
+
+# Verify <app>
+
+Written for an agent that has never seen this app and reads this cold, mid-task.
+
+## Launch
+Exact command(s) that start the app for verification, from an empty data dir: dependencies, migrations, seed data, startup, and how to tell it is *usable* (not just that a process answers). Include teardown.
+
+## Doctor
+One read-only check answering "is this instance worth driving?": process up, right build, port owned by this run, auth valid.
+
+## Drive
+The harness recipe with real selectors/commands from this repo. Existing harness first (Playwright/Cypress specs, expect scripts, curl-able endpoints). Prefer stable handles (ARIA labels, data attributes, prompt strings, routes) over coordinates.
+
+## Evidence
+What to capture and where it is saved: commands, exit codes, logs, screenshots or terminal transcripts. Exercise the real user path; capture the action and the resulting state; verify side effects.
+
+## Cleanup
+Stop only the processes this run created. Never kill by process name. Remove scratch state, never the evidence.
+
+## Helpers
+Any shipped script is executable and its invocation is shown here.
+
+## Feature map
+See `features/README.md`.

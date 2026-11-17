@@ -1,0 +1,21 @@
+# <App> verification map
+
+Maintained source for verifying user-facing behavior. Read this index before driving the app, then use the matching feature file as the recipe.
+
+## Baseline preconditions
+- How and where the app is launched (URL, ports), with a disposable data dir.
+- Seed data required.
+- What `Doctor` must report before driving.
+- Never drive an instance this run did not start.
+
+## Driving conventions
+- Start every recipe from the baseline state unless its preconditions say otherwise.
+- Prefer ARIA roles/accessible names over CSS selectors or DOM position.
+- Restore seeded data after a mutation. Do not remove proof artifacts during cleanup.
+
+## Proof and skip reporting
+- Capture the user action and the resulting state, not only the final screen.
+- Report an unreachable path with the attempted command and the unmet precondition. Do not report a skipped entry point as verified through another path.
+
+## Features
+- [<Feature>](./<feature>.md): one-line summary.
