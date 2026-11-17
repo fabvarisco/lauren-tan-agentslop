@@ -1,0 +1,10 @@
+---
+description: Convenções de ambiente (Nix, Node, Python, sem Docker) ao instalar dependências ou rodar comandos
+alwaysApply: false
+---
+
+- Sem Docker. Se houver `flake.nix`/`devenv.nix`, use `nix develop` ou `devenv shell`.
+- Worktrees/VMs novos não herdam `node_modules`/`.venv`: instale dependências dentro de cada workspace.
+- Use o gerenciador indicado pelo lockfile (pnpm/npm/yarn, uv/pip/poetry). Não troque nem atualize versões sem pedido.
+- Rode o baseline (setup + testes) antes de mudar código e registre falhas existentes.
+- Prefira os scripts do projeto (`package.json`, `Makefile`, `justfile`, `pyproject.toml`) a comandos inventados.

@@ -1,0 +1,6 @@
+.claude/worktrees/
+.worktrees/
+.git-agent/
+node_modules/
+.venv/
+*.log

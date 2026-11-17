@@ -1,0 +1,13 @@
+---
+description: Regras de verificação e evidência ao validar ou revisar mudanças
+alwaysApply: false
+---
+
+- Verifique sempre o **SHA candidato** informado; confirme que o checkout está limpo e o HEAD bate.
+- Evidência = comando + exit code + trecho relevante da saída (ou link de log/artefato).
+- Veredictos: `PASS` (todos os checks exigidos passaram), `FAIL` (falha de requisito/regressão confirmada), `BLOCKED` (check exigido não pôde rodar, ou faltou evidência).
+- Evidência ausente = `BLOCKED`, nunca `PASS`.
+- Novo commit depois do veredicto invalida o veredicto.
+- Reviewer e verificador não modificam código-fonte. Defeito volta para o worker responsável.
+- Não enfraqueça teste para passar. Não use `sleep` arbitrário; espere por condição.
+- Relate o CI do GitHub separado dos checks locais.

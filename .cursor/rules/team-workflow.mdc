@@ -1,0 +1,12 @@
+---
+description: Fluxo do time de agentes (contrato, workers, verificação, draft PR). Sempre ativo.
+alwaysApply: true
+---
+
+- Antes de editar código, leia `docs/work-items/issue-<n>.md` (o contrato). Se não existir ou não estiver aprovado, pare.
+- Edite **somente** os arquivos atribuídos a você no contrato. Contratos compartilhados (API, schemas) só o `architect` muda.
+- Confirme `git rev-parse HEAD` == SHA inicial do contrato antes de editar. Se divergir, reporte em vez de continuar.
+- Commite mudanças concluídas e devolva o SHA. Handoff sem commit não é aceito.
+- Use `docs/templates/handoff.md` para reportar. Não invente resultados: se não rodou, escreva "não executado".
+- Nunca faça merge, push na branch padrão ou force-push. Só draft PR.
+- Máximo de 2 ciclos de correção; depois reporte o bloqueio.
