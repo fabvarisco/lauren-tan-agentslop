@@ -1,16 +1,16 @@
 # Handoff
 
 - **Issue:** <url / #n>
-- **Papel / dono atual:** <architect | implementer | test-engineer | code-reviewer | release-engineer>
-- **Worktree/VM e branch:**
-- **SHA inicial:**
-- **SHA(s) de commit, em ordem de aplicação:**
-- **Arquivos alterados:**
-- **Critérios de aceite atendidos:** <lista, com referência à evidência>
-- **Checks executados e exit codes:**
-  | Comando | Exit | Observação |
+- **Role / current owner:** <architect | implementer | test-engineer | code-reviewer | release-engineer>
+- **Worktree/VM and branch:**
+- **Starting SHA:**
+- **Commit SHA(s), in order of application:**
+- **Changed files:**
+- **Acceptance criteria met:** <list, with reference to the evidence>
+- **Checks run and exit codes:**
+  | Command | Exit | Note |
   |---|---|---|
-- **Evidência / links (run do cloud agent, PR, logs, screenshots):**
-- **Não verificado / limitações:**
-- **Bloqueios:**
-- **Próxima ação e dono:**
+- **Evidence / links (cloud agent run, PR, logs, screenshots):**
+- **Not verified / limitations:**
+- **Blockers:**
+- **Next action and owner:**

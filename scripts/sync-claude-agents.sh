@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Gera .claude/agents/*.md (Claude Code: `claude --agent architect`) a partir de .cursor/agents/*.md.
-# Fonte única = .cursor/agents. Adiciona `tools` e `isolation: worktree` para os workers.
+# Generates .claude/agents/*.md (Claude Code: `claude --agent architect`) from .cursor/agents/*.md.
+# Single source of truth = .cursor/agents. Adds `tools`, plus `isolation: worktree` for the workers.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p .claude/agents
@@ -19,13 +19,13 @@ for f in .cursor/agents/*.md; do
   out=".claude/agents/$name.md"
   {
     echo "---"
-    # copia frontmatter do Cursor, exceto `readonly` (conceito do Cursor)
+    # copy the Cursor frontmatter, except `readonly` (a Cursor-only concept)
     awk 'NR==1&&/^---$/{next} /^---$/{exit} !/^readonly:/{print}' "$f"
     echo "tools: $(tools_for "$name")"
     iso=$(isolation_for "$name"); [ -n "$iso" ] && echo "$iso"
     echo "---"
-    # corpo (depois do 2º ---)
+    # body (after the 2nd ---)
     awk 'c>=2{print} /^---$/{c++}' "$f"
   } > "$out"
-  echo "gerado $out"
+  echo "generated $out"
 done

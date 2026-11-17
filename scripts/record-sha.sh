@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Registra o SHA candidato (exige checkout limpo) para dar aos verificadores.
+# Records the candidate SHA (requires a clean checkout) to hand to the verifiers.
 set -euo pipefail
-[ -z "$(git status --porcelain)" ] || { echo "erro: checkout sujo" >&2; exit 1; }
+[ -z "$(git status --porcelain)" ] || { echo "error: dirty checkout" >&2; exit 1; }
 sha=$(git rev-parse HEAD)
 echo "branch: $(git branch --show-current)"
-echo "SHA candidato: $sha"
+echo "candidate SHA: $sha"
 git log --oneline -5

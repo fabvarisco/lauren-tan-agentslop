@@ -1,43 +1,43 @@
-# Contrato — issue #<n>: <título>
+# Contract — issue #<n>: <title>
 
-> Copie para `docs/work-items/issue-<n>.md`. **Só implemente depois de aprovação humana** (campo abaixo).
+> Copy to `docs/work-items/issue-<n>.md`. **Only implement after human approval** (field below).
 
 - **Issue:** <url>
-- **Repositório / branch base:** <owner/repo> / <main>
-- **Branch de integração:** `ai-team/issue-<n>`
-- **SHA inicial do lote:** `<git rev-parse HEAD>`
-- **Aprovado por (humano) em:** <nome, data>  ← vazio = não lançar workers
+- **Repository / base branch:** <owner/repo> / <main>
+- **Integration branch:** `ai-team/issue-<n>`
+- **Batch starting SHA:** `<git rev-parse HEAD>`
+- **Approved by (human) on:** <name, date>  ← empty = don't launch workers
 
-## Problema e objetivo
-<2–4 linhas>
+## Problem and goal
+<2–4 lines>
 
-## Critérios de aceite
-- [ ] <verificável 1>
-- [ ] <verificável 2>
+## Acceptance criteria
+- [ ] <verifiable 1>
+- [ ] <verifiable 2>
 
-## Contratos compartilhados (API / dados)
-<endpoints, schemas, tipos, mensagens de erro — o que workers NÃO podem mudar sozinhos>
+## Shared contracts (API / data)
+<endpoints, schemas, types, error messages — what workers CANNOT change on their own>
 
-## Tarefas e ownership (sem sobreposição)
-| Tarefa | Worker (agente) | Branch | Arquivos que possui | Depende de |
+## Tasks and ownership (no overlap)
+| Task | Worker (agent) | Branch | Files it owns | Depends on |
 |---|---|---|---|---|
 | T1 | implementer | `ai-team/issue-<n>-backend` | `src/api/**` | — |
-| T2 | implementer | `ai-team/issue-<n>-frontend` | `src/ui/**` | contrato API |
-| T3 | test-engineer | `ai-team/issue-<n>-tests` | `tests/**` | critérios |
+| T2 | implementer | `ai-team/issue-<n>-frontend` | `src/ui/**` | API contract |
+| T3 | test-engineer | `ai-team/issue-<n>-tests` | `tests/**` | criteria |
 
-## Checks exigidos
+## Required checks
 ```bash
-# exemplos — substitua pelos comandos reais do projeto (sem Docker; dentro do nix develop, se houver)
-<lint> ; <tipos> ; <testes>
+# examples — replace with the project's real commands (no Docker; inside nix develop, if present)
+<lint> ; <types> ; <tests>
 ```
 
-## Evidência esperada no handoff
-Comandos + exit codes + saída relevante; SHA de cada commit; links de logs/artefatos.
+## Evidence expected in the handoff
+Commands + exit codes + relevant output; SHA of each commit; links to logs/artifacts.
 
-## Limites
-- Mudança fora do escopo/aplicação: **precisa de aprovação humana**.
-- Não enfraquecer asserts; sem `sleep` arbitrário.
-- Máx. 2 ciclos de correção. Sem merge. PR sempre draft.
+## Limits
+- Changes outside the scope/application: **require human approval**.
+- Don't weaken asserts; no arbitrary `sleep`.
+- Max. 2 fix cycles. No merge. PR always draft.
 
-## Perguntas em aberto
-- <nenhuma | lista>
+## Open questions
+- <none | list>

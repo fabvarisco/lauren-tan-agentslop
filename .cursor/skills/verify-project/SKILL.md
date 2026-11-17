@@ -1,28 +1,28 @@
 ---
 name: verify-project
-description: TEMPLATE de skill de verificação — como subir o app, checar a instância, exercitar a feature, guardar evidência e limpar. Gere a versão real do projeto com o workflow create-verification-skill do pstack.
+description: Verification skill TEMPLATE — how to start the app, check the instance, exercise the feature, keep evidence and clean up. Generate the project's real version with pstack's create-verification-skill workflow.
 ---
 
-> Este arquivo é um **modelo**. Depois do preflight no projeto alvo, peça ao Cursor (com o pstack instalado): "use o workflow create-verification-skill do pstack neste repo" e substitua este conteúdo pelas instruções reais, **executadas de ponta a ponta uma vez**.
+> This file is a **template**. After the preflight in the target project, ask Cursor (with pstack installed): "use pstack's create-verification-skill workflow in this repo" and replace this content with the real instructions, **run end to end once**.
 
 ## Launch
-- Entrar no ambiente: `nix develop` / `devenv shell` (se houver) — sem Docker.
-- Instalar dependências: `<comando do README>`
-- Seed de dados: `<comando>`
-- Subir o app em background: `<comando>`; readiness: `<URL/porta que responde>`
+- Enter the environment: `nix develop` / `devenv shell` (if present) — no Docker.
+- Install dependencies: `<command from the README>`
+- Seed data: `<command>`
+- Start the app in the background: `<command>`; readiness: `<URL/port that responds>`
 
 ## Doctor
-- Confirmar que a instância em execução é desta tarefa (porta, PID, SHA em uso).
-- Detectar ambiente inutilizável (seed ausente, API fora do ar) e parar com `BLOCKED`.
+- Confirm the running instance belongs to this task (port, PID, SHA in use).
+- Detect an unusable environment (missing seed, API down) and stop with `BLOCKED`.
 
 ## Drive
-- Como exercitar a feature: testes existentes (`<comando>`) ou ações no navegador/CLI.
+- How to exercise the feature: existing tests (`<command>`) or browser/CLI actions.
 
 ## Evidence
-- Salve comandos, exit codes, logs e screenshots em `<pasta>`; descreva o que demonstra sucesso.
+- Save commands, exit codes, logs and screenshots to `<folder>`; describe what demonstrates success.
 
 ## Cleanup
-- Pare **apenas** os processos criados por esta execução. Preserve a evidência.
+- Stop **only** the processes created by this run. Preserve the evidence.
 
 ## Features
-- Mapa por feature em `features/<nome>.md`: estado inicial, rota/entrypoint, seletores, ações, resultado esperado, condições de falha.
+- Per-feature map in `features/<name>.md`: initial state, route/entrypoint, selectors, actions, expected result, failure conditions.

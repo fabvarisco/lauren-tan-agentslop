@@ -1,26 +1,26 @@
-# AGENTS.md — convenções do time de agentes
+# AGENTS.md — agent team conventions
 
-Vale para qualquer agente (Cursor, Claude Code, Codex, opencode) que trabalhe neste repo.
-Detalhes do fluxo: `README.md`. Regras do Cursor: `.cursor/rules/`.
+Applies to any agent (Cursor, Claude Code, Codex, opencode) working in this repo.
+Workflow details: `README.md`. Cursor rules: `.cursor/rules/`.
 
-## Regras de ouro
-1. **Contrato primeiro.** Só se implementa o que está num `docs/work-items/issue-<n>.md` aprovado por humano. Sem contrato ou com requisito ambíguo: pare e pergunte.
-2. **Um escritor por branch.** Cada worker tem branch e worktree/VM próprios e só edita os arquivos que o contrato atribui a ele.
-3. **Nada é "pronto" sem evidência.** Comandos, exit codes e saída relevante. Falha conhecida = baseline, não regressão.
-4. **Aprovação pertence a um commit.** Mudou o código depois do PASS → verifica e revisa de novo.
-5. **No máximo 2 ciclos de correção.** Depois disso, pare e reporte o bloqueio.
-6. **Nunca faça merge, push na branch padrão, nem force-push.** PR sempre *draft*; quem decide o merge é o humano.
-7. **Não enfraqueça testes** (nem apague assert, nem `sleep` arbitrário) para fazer algo passar.
-8. **Escopo novo precisa de aprovação humana.** Se achou um bug fora do contrato, documente e devolva.
+## Golden rules
+1. **Contract first.** Only implement what is in a human-approved `docs/work-items/issue-<n>.md`. No contract, or an ambiguous requirement: stop and ask.
+2. **One writer per branch.** Each worker has its own branch and worktree/VM and only edits the files the contract assigns to it.
+3. **Nothing is "done" without evidence.** Commands, exit codes and relevant output. A known failure = baseline, not a regression.
+4. **Approval belongs to a commit.** Code changed after the PASS → verify and review again.
+5. **At most 2 fix cycles.** After that, stop and report the blocker.
+6. **Never merge, push to the default branch, or force-push.** PRs are always *draft*; the human decides the merge.
+7. **Don't weaken tests** (no deleting asserts, no arbitrary `sleep`) to make something pass.
+8. **New scope needs human approval.** If you found a bug outside the contract, document it and hand it back.
 
 ## Stack (Hitsu)
-- Node e Python. Ubuntu (trabalho), Fedora/NixOS com Nix em casa. **Sem Docker.**
-- Se existir `flake.nix` / `devenv.nix`, rode tudo dentro de `nix develop` / `devenv shell`.
-- Use o gerenciador que o lockfile indica (`pnpm-lock.yaml` → pnpm, `package-lock.json` → npm, `uv.lock` → uv, etc.). Não troque.
-- Comandos de setup/build/teste vêm do README do projeto alvo — registre-os no `AGENTS.md` dele após o preflight.
+- Node and Python. Ubuntu (work), Fedora/NixOS with Nix at home. **No Docker.**
+- If there is a `flake.nix` / `devenv.nix`, run everything inside `nix develop` / `devenv shell`.
+- Use the package manager the lockfile indicates (`pnpm-lock.yaml` → pnpm, `package-lock.json` → npm, `uv.lock` → uv, etc.). Don't switch.
+- Setup/build/test commands come from the target project's README — record them in its `AGENTS.md` after the preflight.
 
 ## Handoff
-Todo handoff entre papéis usa `docs/templates/handoff.md`: issue, dono atual, branch + SHA, critérios, comandos + exit codes, evidências, bloqueios, próxima ação.
+Every handoff between roles uses `docs/templates/handoff.md`: issue, current owner, branch + SHA, criteria, commands + exit codes, evidence, blockers, next action.
 
-## Idioma
-Documentação e comentários de PR em pt-BR; identificadores, comandos e veredictos (`PASS`/`FAIL`/`BLOCKED`) em inglês.
+## Language
+Documentation, PR comments, identifiers, commands and verdicts (`PASS`/`FAIL`/`BLOCKED`) in English.

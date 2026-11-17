@@ -1,12 +1,12 @@
 ---
-description: Fluxo do time de agentes (contrato, workers, verificação, draft PR). Sempre ativo.
+description: Agent team workflow (contract, workers, verification, draft PR). Always active.
 alwaysApply: true
 ---
 
-- Antes de editar código, leia `docs/work-items/issue-<n>.md` (o contrato). Se não existir ou não estiver aprovado, pare.
-- Edite **somente** os arquivos atribuídos a você no contrato. Contratos compartilhados (API, schemas) só o `architect` muda.
-- Confirme `git rev-parse HEAD` == SHA inicial do contrato antes de editar. Se divergir, reporte em vez de continuar.
-- Commite mudanças concluídas e devolva o SHA. Handoff sem commit não é aceito.
-- Use `docs/templates/handoff.md` para reportar. Não invente resultados: se não rodou, escreva "não executado".
-- Nunca faça merge, push na branch padrão ou force-push. Só draft PR.
-- Máximo de 2 ciclos de correção; depois reporte o bloqueio.
+- Before editing code, read `docs/work-items/issue-<n>.md` (the contract). If it doesn't exist or isn't approved, stop.
+- Edit **only** the files assigned to you in the contract. Only the `architect` changes shared contracts (API, schemas).
+- Confirm `git rev-parse HEAD` == the contract's starting SHA before editing. If it differs, report it instead of continuing.
+- Commit finished changes and return the SHA. A handoff without a commit is not accepted.
+- Use `docs/templates/handoff.md` to report. Don't make up results: if it didn't run, write "not run".
+- Never merge, push to the default branch or force-push. Draft PRs only.
+- At most 2 fix cycles; after that, report the blocker.

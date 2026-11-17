@@ -1,139 +1,139 @@
-# byanca-stuff — time de agentes (Cursor + Grok Bot)
+# byanca-stuff — agent team (Cursor + Grok Bot)
 
-Exemplo de setup de **time de agentes** para o Hitsu: a **Byanca (Grok Bot)** coordena e o **Cursor** (local ou cloud agents) escreve, testa e revisa código — da issue até um **draft PR com evidência**. Quem faz merge é humano.
+Example **agent team** setup for Hitsu: **Byanca (Grok Bot)** coordinates and **Cursor** (local or cloud agents) writes, tests and reviews code — from the issue all the way to a **draft PR with evidence**. A human does the merge.
 
-> É um **template**: sem código de aplicação. Copie para o repo alvo com `scripts/install-into.sh /caminho/do/repo` (não sobrescreve nada que já exista). Cloud agents só enxergam o que está **commitado** no repo.
+> This is a **template**: no application code. Copy it into the target repo with `scripts/install-into.sh /path/to/repo` (it doesn't overwrite anything that already exists). Cloud agents only see what is **committed** to the repo.
 
-## 1. O método (o que dizem as fontes)
+## 1. The method (what the sources say)
 
-Fontes:
+Sources:
 1. [@0xChaseTM — "Opus 5.5 + GitHub: Build Your Own Multi-Agent Development Team"](https://x.com/0xChaseTM/status/2109980695787454803) (X Article, Claude Code).
-2. [@0xChonsy — "How to build an agent team in Grok Bot with Opus 5.5 + GitHub (Lauren Tan's Method)"](https://x.com/0xChonsy/status/2115445646169694321) (artigo: `x.com/i/article/2114725694865395712`).
-3. Contexto sobre a Lauren Tan: [pstack](https://github.com/backnotprop/pstack) (plugin open source do Cursor, por ela; `/add-plugin pstack`, `/setup-pstack`, `/poteto-mode`), [post dela no LinkedIn](https://www.linkedin.com/posts/laurenelizabethtan_cursor-pstack-the-skills-behind-10000-activity-7465439429042737152-ADbv), [PR que adicionou o plugin ao marketplace do Cursor](https://github.com/cursor/plugins/pull/73), [deep dive do Flavio Copes](https://flaviocopes.com/pstack/).
+2. [@0xChonsy — "How to build an agent team in Grok Bot with Opus 5.5 + GitHub (Lauren Tan's Method)"](https://x.com/0xChonsy/status/2115445646169694321) (article: `x.com/i/article/2114725694865395712`).
+3. Context on Lauren Tan: [pstack](https://github.com/backnotprop/pstack) (her open source Cursor plugin; `/add-plugin pstack`, `/setup-pstack`, `/poteto-mode`), [her LinkedIn post](https://www.linkedin.com/posts/laurenelizabethtan_cursor-pstack-the-skills-behind-10000-activity-7465439429042737152-ADbv), [the PR that added the plugin to the Cursor marketplace](https://github.com/cursor/plugins/pull/73), [Flavio Copes' deep dive](https://flaviocopes.com/pstack/).
 
-Ideias comuns (o que este repo reaproveita):
-- **Papéis com responsabilidades explícitas** e **um contrato** como centro dos handoffs (requisitos, ownership de arquivos, saídas esperadas, evidência).
-- **Isolamento**: um escritor por branch; worktrees (fonte 1) ou VMs de cloud agents (fonte 2).
-- **Verificação que se prova sozinha**: o agente roda o app, testa a feature e guarda evidência; a instrução fica no repo (`verify-*` skill; fonte 2, via `create-verification-skill` do pstack).
-- **Aprovação pertence a um commit**: mudou o código → verifica e revisa de novo.
-- **Draft PR** com a evidência anexada; humano decide o merge.
-- **Automatizar só depois** de uma issue completar o ciclo manualmente; começar com uma issue pequena e medir.
+Shared ideas (what this repo reuses):
+- **Roles with explicit responsibilities** and **a contract** at the center of every handoff (requirements, file ownership, expected outputs, evidence).
+- **Isolation**: one writer per branch; worktrees (source 1) or cloud agent VMs (source 2).
+- **Self-proving verification**: the agent runs the app, tests the feature and keeps the evidence; the instructions live in the repo (`verify-*` skill; source 2, via pstack's `create-verification-skill`).
+- **Approval belongs to a commit**: code changed → verify and review again.
+- **Draft PR** with the evidence attached; a human decides the merge.
+- **Automate only after** one issue has gone through the full cycle manually; start with a small issue and measure.
 
-Diferenças entre as fontes: a fonte 1 usa 6 subagents no **Claude Code** (architect, backend, frontend, test, reviewer, release) e uma Action do GitHub; a fonte 2 usa 4 **bots do Grok Bot** (Chief, Lead, Builder, Reviewer) com **Cursor cloud agents** como executores. Este template combina os dois. Quem fala em "2.500 PRs em um mês" é o autor da fonte 2 sobre a Lauren; não verifiquei esse número.
+Differences between the sources: source 1 uses 6 subagents in **Claude Code** (architect, backend, frontend, test, reviewer, release) and a GitHub Action; source 2 uses 4 **Grok Bot bots** (Chief, Lead, Builder, Reviewer) with **Cursor cloud agents** as executors. This template combines both. The "2,500 PRs in one month" claim comes from the author of source 2, talking about Lauren; I haven't verified that number.
 
-## 2. Papéis
+## 2. Roles
 
-| Papel | Onde vive | O que faz |
+| Role | Where it lives | What it does |
 |---|---|---|
-| **Chief** = Byanca | Grok Bot | Fala com o Hitsu, recebe o pedido, roteia, mantém links (issue/run/PR), escala decisões, roda rotinas |
-| **Lead / Architect** | Grok Bot (Lead) + `.cursor/agents/architect.md` | Lê issue e código, escreve o **contrato**, define ownership e dependências, delega, coordena correções |
-| **Worker(s)** (Builder) | Cursor cloud agents / `implementer` / `test-engineer` | Implementam sua tarefa (e testes de aceite) em branch/worktree próprio e commitam |
-| **Reviewer / Verifier** | `test-engineer` (executa) + `code-reviewer` (lê) | Verificam o **SHA exato**; `PASS` / `FAIL` / `BLOCKED` |
-| **Release engineer** | `.cursor/agents/release-engineer.md` | Integra commits, escreve corpo do PR, abre **draft PR**, nunca faz merge |
-| **Hitsu** | humano | Aprova o contrato, aprova mudança de escopo, decide o merge |
+| **Chief** = Byanca | Grok Bot | Talks to Hitsu, receives the request, routes it, keeps links (issue/run/PR), escalates decisions, runs routines |
+| **Lead / Architect** | Grok Bot (Lead) + `.cursor/agents/architect.md` | Reads the issue and the code, writes the **contract**, defines ownership and dependencies, delegates, coordinates fixes |
+| **Worker(s)** (Builder) | Cursor cloud agents / `implementer` / `test-engineer` | Implement their task (and acceptance tests) on their own branch/worktree and commit |
+| **Reviewer / Verifier** | `test-engineer` (runs) + `code-reviewer` (reads) | Verify the **exact SHA**; `PASS` / `FAIL` / `BLOCKED` |
+| **Release engineer** | `.cursor/agents/release-engineer.md` | Integrates commits, writes the PR body, opens a **draft PR**, never merges |
+| **Hitsu** | human | Approves the contract, approves scope changes, decides the merge |
 
-Os prompts de papel do lado Grok Bot estão em [`docs/grok-bot-roles.md`](docs/grok-bot-roles.md). Setup mínimo: só a Byanca como Chief, com Lead/Builder/Reviewer sendo agentes Cursor separados — o importante é o **Reviewer não ser quem implementou**.
+The role prompts for the Grok Bot side are in [`docs/grok-bot-roles.md`](docs/grok-bot-roles.md). Minimal setup: only Byanca as Chief, with Lead/Builder/Reviewer as separate Cursor agents — what matters is that the **Reviewer is not the one who implemented**.
 
-## 3. Fluxo
+## 3. Flow
 
 ```mermaid
 flowchart TD
-    H([Hitsu]) -->|issue / pedido| C[Byanca · Chief<br/>Grok Bot]
-    C -->|lança cloud agent| PF[Preflight: baseline<br/>setup + checks, sem mudar código]
-    PF --> L[Lead / architect<br/>contrato docs/work-items/issue-n.md]
-    L -->|contrato| H2{Hitsu aprova?}
-    H2 -- não --> L
-    H2 -- sim --> W
-    subgraph W [Workers isolados — 1 escritor por branch]
+    H([Hitsu]) -->|issue / request| C[Byanca · Chief<br/>Grok Bot]
+    C -->|launches cloud agent| PF[Preflight: baseline<br/>setup + checks, no code changes]
+    PF --> L[Lead / architect<br/>contract docs/work-items/issue-n.md]
+    L -->|contract| H2{Hitsu approves?}
+    H2 -- no --> L
+    H2 -- yes --> W
+    subgraph W [Isolated workers — 1 writer per branch]
         direction LR
         W1[implementer A<br/>branch/worktree/VM]
         W2[implementer B]
-        W3[test-engineer<br/>testes de aceite]
+        W3[test-engineer<br/>acceptance tests]
     end
-    W -->|commits + handoff| I[release-engineer<br/>integra em ai-team/issue-n]
-    I -->|SHA candidato| V[test-engineer verifica]
-    V --> R[code-reviewer<br/>PASS / FAIL / BLOCKED no mesmo SHA]
-    R -- FAIL/BLOCKED<br/>máx. 2 ciclos --> L
-    R -- PASS --> D[release-engineer<br/>draft PR + evidência]
+    W -->|commits + handoff| I[release-engineer<br/>integrates into ai-team/issue-n]
+    I -->|candidate SHA| V[test-engineer verifies]
+    V --> R[code-reviewer<br/>PASS / FAIL / BLOCKED on the same SHA]
+    R -- FAIL/BLOCKED<br/>max. 2 cycles --> L
+    R -- PASS --> D[release-engineer<br/>draft PR + evidence]
     D --> C
-    C -->|issue, PR, SHA, veredicto| H
-    H -->|decide| M([Merge humano])
+    C -->|issue, PR, SHA, verdict| H
+    H -->|decides| M([Human merge])
 ```
 
-Passo a passo (cada passo tem prompt pronto em [`prompts/`](prompts/README.md)):
-1. **Preflight** — baseline do repo (setup + checks); falhas existentes viram baseline, não regressão.
-2. **Contrato** — `docs/work-items/issue-<n>.md` aprovado por você; commitar config + contrato antes de criar worktrees.
-3. **Workers** — em paralelo só o que é independente; cada um confere o SHA inicial, edita só seus arquivos e **commita**.
-4. **Integração** — release-engineer aplica commits em ordem de dependência; conflito volta ao architect.
-5. **Verificação + review** — no SHA candidato exato, checkout limpo; novo commit invalida o veredicto.
-6. **Draft PR** — corpo com evidência; confere `isDraft` e `headRefOid`; CI do GitHub relatado à parte.
-7. **Humano** revisa e decide o merge.
+Step by step (each step has a ready-made prompt in [`prompts/`](prompts/README.md)):
+1. **Preflight** — repo baseline (setup + checks); existing failures become the baseline, not regressions.
+2. **Contract** — `docs/work-items/issue-<n>.md` approved by you; commit config + contract before creating worktrees.
+3. **Workers** — only independent work runs in parallel; each one checks the starting SHA, edits only its own files and **commits**.
+4. **Integration** — release-engineer applies commits in dependency order; conflicts go back to the architect.
+5. **Verification + review** — on the exact candidate SHA, clean checkout; a new commit invalidates the verdict.
+6. **Draft PR** — body with evidence; check `isDraft` and `headRefOid`; GitHub CI reported separately.
+7. **Human** reviews and decides the merge.
 
-## 4. Como o Grok Bot e o Cursor se encaixam
+## 4. How Grok Bot and Cursor fit together
 
 | | Grok Bot (Byanca) | Cursor |
 |---|---|---|
-| Papel | coordenação, conversa com você, memória de papéis, rotinas, acompanhamento de issues/PRs/runs | escrever, testar e revisar código |
-| Isolamento | os bots compartilham **um** computador da conta | cloud agents rodam em **VMs separadas**; localmente, worktrees |
-| Modelo | escolhido pelo Grok Bot (não dá para forçar) | escolhido no agent/subagent (`model: inherit` aqui) |
-| Config no repo | — | `AGENTS.md`, `.cursor/rules`, `.cursor/agents`, `.cursor/skills` |
+| Role | coordination, talking to you, role memory, routines, tracking issues/PRs/runs | writing, testing and reviewing code |
+| Isolation | the bots share **one** computer on the account | cloud agents run on **separate VMs**; locally, worktrees |
+| Model | chosen by Grok Bot (can't be forced) | chosen in the agent/subagent (`model: inherit` here) |
+| Config in the repo | — | `AGENTS.md`, `.cursor/rules`, `.cursor/agents`, `.cursor/skills` |
 
-Duas formas de rodar:
-- **A) Grok Bot + cloud agents (recomendada):** a Byanca lança os cloud agents (um por tarefa, VM + branch próprios), coleta PRs/resultados e te avisa. Prompts em `prompts/grok-bot/`.
-- **B) Só Cursor local:** o agent principal usa os subagents de `.cursor/agents/` e worktrees (`scripts/worktree-setup.sh`). Prompts em `prompts/cursor/`.
-- **Claude Code / opencode / Codex:** o Cursor lê `.claude/agents/` por compatibilidade; `scripts/sync-claude-agents.sh` gera essa pasta a partir de `.cursor/agents/` (fonte única) e adiciona `tools` e `isolation: worktree`. Rode `claude --agent architect` para o modo da fonte 1.
+Two ways to run it:
+- **A) Grok Bot + cloud agents (recommended):** Byanca launches the cloud agents (one per task, each with its own VM + branch), collects PRs/results and lets you know. Prompts in `prompts/grok-bot/`.
+- **B) Local Cursor only:** the main agent uses the subagents in `.cursor/agents/` and worktrees (`scripts/worktree-setup.sh`). Prompts in `prompts/cursor/`.
+- **Claude Code / opencode / Codex:** Cursor reads `.claude/agents/` for compatibility; `scripts/sync-claude-agents.sh` generates that folder from `.cursor/agents/` (single source of truth) and adds `tools` and `isolation: worktree`. Run `claude --agent architect` for the source 1 mode.
 
-Opcional: instale o **pstack** no Cursor (`/add-plugin pstack`, `/setup-pstack`) e peça `/poteto-mode <objetivo> <como verificar>` dentro dos cloud agents; use o workflow `create-verification-skill` para transformar `.cursor/skills/verify-project/` (modelo) numa skill real do projeto. Quando o Reviewer errar/for corrigido, vale transformar a correção em check permanente (tipo, lint, teste) — ideia do `/correct` citada na fonte 2.
+Optional: install **pstack** in Cursor (`/add-plugin pstack`, `/setup-pstack`) and ask for `/poteto-mode <goal> <how to verify>` inside the cloud agents; use the `create-verification-skill` workflow to turn `.cursor/skills/verify-project/` (template) into a real project skill. When the Reviewer gets something wrong or is corrected, it's worth turning the correction into a permanent check (type, lint, test) — the `/correct` idea mentioned in source 2.
 
 ## 5. Guardrails
 
-| Guardrail | Valor | Fonte |
+| Guardrail | Value | Source |
 |---|---|---|
-| Ciclos de correção | **máx. 2**, depois reporta bloqueio | 1 e 2 |
-| Merge | **nunca automático**; só humano; PR sempre **draft** | 1 e 2 |
-| Contrato aprovado | obrigatório; sem ele, para | 1 |
-| Escritores por branch | **1** | 2 |
-| Paralelismo | só tarefas independentes | 1 e 2 |
-| Escopo/aplicação fora do contrato | aprovação humana | 2 |
-| Enfraquecer asserts / `sleep` arbitrário | proibido | 2 |
-| Veredicto | `PASS` / `FAIL` / `BLOCKED`; evidência faltando = `BLOCKED`; novo commit invalida | 2 |
-| Timeout do job (CI) | 30 min | 1 (exemplo `ai-team.yml`) |
+| Fix cycles | **max. 2**, then report the blocker | 1 and 2 |
+| Merge | **never automatic**; human only; PR always **draft** | 1 and 2 |
+| Approved contract | mandatory; without it, stop | 1 |
+| Writers per branch | **1** | 2 |
+| Parallelism | independent tasks only | 1 and 2 |
+| Scope/application outside the contract | human approval | 2 |
+| Weakening asserts / arbitrary `sleep` | forbidden | 2 |
+| Verdict | `PASS` / `FAIL` / `BLOCKED`; missing evidence = `BLOCKED`; a new commit invalidates it | 2 |
+| Job timeout (CI) | 30 min | 1 (`ai-team.yml` example) |
 | Max turns | 80 | 1 (`--max-turns 80`) |
-| Orçamento por execução | US$ 10 (`--max-budget-usd 10`); pode estourar e diferir da fatura | 1 |
-| Concorrência (CI) | 1 run por vez, fila, sem cancelar | 1 |
-| Rotina de intake | dias úteis 9h, **1 issue por execução**, só label `agent-ready`, pula issues já em andamento | 2 |
-| Teams experimentais do Claude | desligados | 1 |
-| Retomada | reexecutar não pode duplicar PR; inspecionar branches/checkpoints/PR existentes | 1 |
+| Budget per run | US$ 10 (`--max-budget-usd 10`); may overshoot and differ from the bill | 1 |
+| Concurrency (CI) | 1 run at a time, queued, no cancellation | 1 |
+| Intake routine | weekdays 9am, **1 issue per run**, `agent-ready` label only, skips issues already in progress | 2 |
+| Claude experimental teams | off | 1 |
+| Resuming | re-running must not duplicate a PR; inspect existing branches/checkpoints/PRs | 1 |
 
-Para o dia a dia sugiro (decisão minha, não das fontes): começar com **uma issue pequena**, medir tempo, custo, ciclos de correção e quantas vezes você precisou intervir, e só então aumentar o paralelismo.
+For day-to-day use I suggest (my decision, not the sources'): start with **one small issue**, measure time, cost, fix cycles and how many times you had to step in, and only then increase parallelism.
 
-## 6. Como usar (resumo)
+## 6. How to use (summary)
 
 ```bash
-# 1) instalar no repo alvo
-scripts/install-into.sh ~/code/meu-projeto
-cd ~/code/meu-projeto
+# 1) install into the target repo
+scripts/install-into.sh ~/code/my-project
+cd ~/code/my-project
 
-# 2) gerar a pasta .claude/agents (se mexer em .cursor/agents)
+# 2) generate the .claude/agents folder (if you change .cursor/agents)
 scripts/sync-claude-agents.sh
 
-# 3) seguir os prompts: preflight → contrato → (commit) → workers → integrar → verificar → draft PR
+# 3) follow the prompts: preflight → contract → (commit) → workers → integrate → verify → draft PR
 ```
-Depois cole `prompts/grok-bot/01-kickoff.md` no chat da Byanca (ou `prompts/cursor/00-preflight.md` no Cursor).
-Automação por GitHub Actions (fonte 1) e um job de verificação por PR (fonte 2) ficam para **depois** de uma issue completar o ciclo; não estão incluídos aqui de propósito.
+Then paste `prompts/grok-bot/01-kickoff.md` into Byanca's chat (or `prompts/cursor/00-preflight.md` into Cursor).
+GitHub Actions automation (source 1) and a per-PR verification job (source 2) are left for **after** one issue completes the cycle; they're intentionally not included here.
 
-## 7. Estrutura
+## 7. Structure
 
 ```
-AGENTS.md                      convenções para qualquer agente
-.cursor/rules/*.mdc            fluxo (sempre), verificação, stack Nix/Node/Python
+AGENTS.md                      conventions for any agent
+.cursor/rules/*.mdc            workflow (always), verification, Nix/Node/Python stack
 .cursor/agents/*.md            architect, implementer, test-engineer, code-reviewer, release-engineer
-.cursor/skills/verify-project/ modelo de skill de verificação
-.claude/agents/*.md            gerado por scripts/sync-claude-agents.sh
+.cursor/skills/verify-project/ verification skill template
+.claude/agents/*.md            generated by scripts/sync-claude-agents.sh
 .claude/settings.json          worktree.baseRef = head
-docs/work-items/TEMPLATE.md    contrato
+docs/work-items/TEMPLATE.md    contract
 docs/templates/                handoff.md, pr-body.md
-docs/grok-bot-roles.md         prompts de papel: Chief, Lead, Builder, Reviewer
+docs/grok-bot-roles.md         role prompts: Chief, Lead, Builder, Reviewer
 prompts/grok-bot/, prompts/cursor/
 scripts/                       worktree-setup/clean, record-sha, sync-claude-agents, install-into
 ```

@@ -1,13 +1,13 @@
-Byanca, quero rodar o time de agentes numa issue.
+Byanca, I want to run the agent team on an issue.
 
-Repositório: `<owner/repo>` (GitHub conectado). Issue: `#<n>` (<url>).
-Branch base: `<main>`.
+Repository: `<owner/repo>` (GitHub connected). Issue: `#<n>` (<url>).
+Base branch: `<main>`.
 
-Faça, nesta ordem:
-1. Confirme o repositório e a branch base. Se algo não bater, pare e me pergunte.
-2. Lance um **Cursor cloud agent** (somente leitura, sem commit/push/PR) para o **preflight**: ler README/manifests/testes, rodar setup e checks de baseline, e reportar branch, SHA, stack, comandos com exit codes e pré-requisitos faltando. Sem Docker; use Nix se o projeto usar. Se não conseguir lançar o cloud agent, reporte o bloqueio.
-3. Com o baseline em mãos, peça ao agente `architect` (veja `.cursor/agents/architect.md`) para criar `docs/work-items/issue-<n>.md` a partir do template: critérios de aceite, contratos, ownership de arquivos, dependências e checks.
-4. **Me mostre o contrato e espere minha aprovação.** Não lance workers antes disso.
+Do the following, in this order:
+1. Confirm the repository and the base branch. If something doesn't match, stop and ask me.
+2. Launch a **Cursor cloud agent** (read-only, no commit/push/PR) for the **preflight**: read README/manifests/tests, run setup and baseline checks, and report branch, SHA, stack, commands with exit codes and missing prerequisites. No Docker; use Nix if the project does. If you can't launch the cloud agent, report the blocker.
+3. With the baseline in hand, ask the `architect` agent (see `.cursor/agents/architect.md`) to create `docs/work-items/issue-<n>.md` from the template: acceptance criteria, contracts, file ownership, dependencies and checks.
+4. **Show me the contract and wait for my approval.** Don't launch workers before that.
 
-Limites: não faça merge, não mexa na branch padrão, máx. 2 ciclos de correção, mudança de escopo só com minha aprovação.
-Relatório no formato: estado atual, dono, evidência (links/SHA), próxima ação.
+Limits: don't merge, don't touch the default branch, max. 2 fix cycles, scope changes only with my approval.
+Report format: current state, owner, evidence (links/SHA), next action.

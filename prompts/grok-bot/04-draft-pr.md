@@ -1,6 +1,6 @@
-Byanca, o review deu `PASS` para o SHA `<sha>`. Peça ao agente `release-engineer` (cloud agent do Cursor) para preparar o **draft PR**:
-- confirmar working tree limpa, HEAD == `<sha>`, checks passaram, review `PASS` nesse SHA, repo/base corretos e se já existe PR aberto para a branch;
-- corpo do PR em `.git/agent-pr.md` a partir de `docs/templates/pr-body.md` (issue, mudanças, critérios + resultados, SHA verificado, comandos/exit codes, limitações, o que revisar);
-- `gh pr create --draft` e depois conferir `isDraft == true` e `headRefOid == <sha>`; relatar CI do GitHub à parte dos checks locais.
+Byanca, the review gave `PASS` for SHA `<sha>`. Ask the `release-engineer` agent (Cursor cloud agent) to prepare the **draft PR**:
+- confirm clean working tree, HEAD == `<sha>`, checks passed, review `PASS` on that SHA, correct repo/base, and whether a PR is already open for the branch;
+- PR body in `.git/agent-pr.md` from `docs/templates/pr-body.md` (issue, changes, criteria + results, verified SHA, commands/exit codes, limitations, what to review);
+- `gh pr create --draft` and then check `isDraft == true` and `headRefOid == <sha>`; report GitHub CI separately from local checks.
 
-Sem commit novo de código, sem merge. Me devolva: link da issue, link do PR, SHA verificado, veredicto do Reviewer, nº de ciclos de correção e o que exigiu minha intervenção. **O merge é decisão minha.**
+No new code commit, no merge. Send me back: issue link, PR link, verified SHA, Reviewer verdict, number of fix cycles and what required my intervention. **The merge is my decision.**

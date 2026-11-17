@@ -1,13 +1,13 @@
-Inspecione este repositório antes de qualquer implementação.
+Inspect this repository before any implementation.
 
-Leia README, manifests de dependência e testes existentes. Identifique runtime exigido e os comandos documentados de setup, build e teste (sem Docker; use `nix develop`/`devenv shell` se existir). Rode o setup documentado e os checks de baseline.
+Read the README, dependency manifests and existing tests. Identify the required runtime and the documented setup, build and test commands (no Docker; use `nix develop`/`devenv shell` if present). Run the documented setup and the baseline checks.
 
-Não mude código de aplicação nem tente consertar falhas ainda.
+Don't change application code or try to fix failures yet.
 
-Reporte:
-- Branch atual e SHA
-- Stack e entrypoints principais
-- Comandos executados e exit codes
-- Pré-requisitos faltando ou checks falhando (isso é o baseline)
+Report:
+- Current branch and SHA
+- Stack and main entrypoints
+- Commands run and exit codes
+- Missing prerequisites or failing checks (this is the baseline)
 
-Depois, preencha em `AGENTS.md` do projeto a seção "Comandos" com o que funcionou.
+Then fill in the "Commands" section of the project's `AGENTS.md` with what worked.

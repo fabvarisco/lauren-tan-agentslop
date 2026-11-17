@@ -1,26 +1,26 @@
-<!-- Escreva em .git/agent-pr.md e use com `gh pr create --draft --body-file`. Não versionar. -->
-## O que mudou
-Closes #<n> — <problema resolvido em 1–2 linhas>
+<!-- Write to .git/agent-pr.md and use with `gh pr create --draft --body-file`. Do not version it. -->
+## What changed
+Closes #<n> — <problem solved in 1–2 lines>
 
-<resumo das mudanças finais, por arquivo/área>
+<summary of the final changes, by file/area>
 
-## Verificação
-**SHA verificado:** `<sha>` (== head do PR)
+## Verification
+**Verified SHA:** `<sha>` (== PR head)
 
-| Comando | Exit | Evidência |
+| Command | Exit | Evidence |
 |---|---|---|
-| `<comando>` | 0 | <trecho/link> |
+| `<command>` | 0 | <excerpt/link> |
 
-**Critérios de aceite**
-- [x] <critério> — <evidência>
+**Acceptance criteria**
+- [x] <criterion> — <evidence>
 
-**Review:** `PASS` no SHA `<sha>` por code-reviewer (<link>)
+**Review:** `PASS` on SHA `<sha>` by code-reviewer (<link>)
 
-## Limitações conhecidas
-<o que não foi verificado e por quê>
+## Known limitations
+<what wasn't verified and why>
 
-## Para quem vai revisar (humano)
-- Onde olhar primeiro: <arquivos>
-- CI do GitHub é reportado à parte dos checks locais.
-- Qualquer commit novo exige nova verificação + review.
-- Merge: **decisão humana**.
+## For the (human) reviewer
+- Where to look first: <files>
+- GitHub CI is reported separately from local checks.
+- Any new commit requires a new verification + review.
+- Merge: **human decision**.
