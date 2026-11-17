@@ -1,0 +1,29 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // The Architect is the main session. Without this, OpenCode starts in `build`.
+  "default_agent": "architect",
+
+  // No `model` is set on purpose: pick your provider with /connect and a model in the TUI,
+  // or add e.g.  "model": "<provider>/<model>"  here. Subagents inherit the parent's model.
+
+  // Global permission rules are applied before each agent's own rules; the last matching rule wins.
+  "permissions": [
+    // Ask before any agent touches paths outside the project (V2 allows this by default).
+    { "action": "external_directory", "resource": "*", "effect": "ask" }
+  ],
+
+  // Policies are hard denies that no agent rule can lift ("Blocked by configuration policy").
+  // The source flow says: draft PRs only, a human merges, never push to the default branch.
+  "policies": [
+    { "action": "tool.use", "resource": "shell:gh pr merge *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git push --force *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git push * main", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git push * master", "effect": "deny" }
+  ],
+
+  // Where OpenCode's own worktree tools create worktrees. scripts/worktree-new.sh uses the same folder.
+  "worktree": {
+    "directory": ".worktrees"
+  }
+}

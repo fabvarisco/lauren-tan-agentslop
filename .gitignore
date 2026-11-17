@@ -1,0 +1,6 @@
+# git worktrees for the workers (scripts/worktree-new.sh)
+.worktrees/
+node_modules/
+__pycache__/
+.venv/
+.DS_Store
